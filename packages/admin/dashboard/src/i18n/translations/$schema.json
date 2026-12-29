@@ -3866,6 +3866,9 @@
             "requiresShippingHint": {
               "type": "string"
             },
+            "descriptionPlaceholder": {
+              "type": "string"
+            },
             "successToast": {
               "type": "string"
             }
@@ -3878,6 +3881,7 @@
             "attributes",
             "requiresShipping",
             "requiresShippingHint",
+            "descriptionPlaceholder",
             "successToast"
           ],
           "additionalProperties": false
@@ -8961,6 +8965,22 @@
             "header": {
               "type": "string"
             },
+            "empty": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                }
+              },
+              "required": ["title", "description", "action"],
+              "additionalProperties": false
+            },
             "edit": {
               "type": "object",
               "properties": {
@@ -8985,7 +9005,7 @@
               "additionalProperties": false
             }
           },
-          "required": ["header", "edit", "actions"],
+          "required": ["header", "empty", "edit", "actions"],
           "additionalProperties": false
         },
         "campaign_currency": {
@@ -9008,6 +9028,9 @@
               "type": "string"
             },
             "selectAttribute": {
+              "type": "string"
+            },
+            "selectOperator": {
               "type": "string"
             },
             "campaign": {
@@ -9382,6 +9405,7 @@
             "required",
             "and",
             "selectAttribute",
+            "selectOperator",
             "campaign",
             "taxInclusive",
             "status",
@@ -10203,11 +10227,21 @@
             "add": {
               "type": "object",
               "properties": {
+                "alreadyAddedTooltip": {
+                  "type": "string"
+                },
+                "noVariantsTooltip": {
+                  "type": "string"
+                },
                 "successToast": {
                   "type": "string"
                 }
               },
-              "required": ["successToast"],
+              "required": [
+                "alreadyAddedTooltip",
+                "noVariantsTooltip",
+                "successToast"
+              ],
               "additionalProperties": false
             },
             "edit": {
@@ -12861,11 +12895,14 @@
             "header": {
               "type": "string"
             },
+            "noMatchingEntities": {
+              "type": "string"
+            },
             "successToast": {
               "type": "string"
             }
           },
-          "required": ["header", "successToast"],
+          "required": ["header", "noMatchingEntities", "successToast"],
           "additionalProperties": false
         },
         "actions": {
@@ -14087,6 +14124,9 @@
         "table": {
           "type": "object",
           "properties": {
+            "tokenHeader": {
+              "type": "string"
+            },
             "lastUsedAtHeader": {
               "type": "string"
             },
@@ -14094,7 +14134,7 @@
               "type": "string"
             }
           },
-          "required": ["lastUsedAtHeader", "createdAtHeader"],
+          "required": ["tokenHeader", "lastUsedAtHeader", "createdAtHeader"],
           "additionalProperties": false
         },
         "fields": {
