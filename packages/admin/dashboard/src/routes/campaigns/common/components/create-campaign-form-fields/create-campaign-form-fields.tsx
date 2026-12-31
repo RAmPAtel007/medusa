@@ -1,5 +1,4 @@
 import {
-  CurrencyInput,
   DatePicker,
   Heading,
   Input,
@@ -13,14 +12,11 @@ import { useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
 import { Form } from "../../../../../components/common/form"
-import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { useStore } from "../../../../../hooks/api/store"
 import { useDocumentDirection } from "../../../../../hooks/use-document-direction"
-import {
-  currencies,
-  getCurrencySymbol,
-} from "../../../../../lib/data/currencies"
+import { currencies } from "../../../../../lib/data/currencies"
 import { Combobox } from "../../../../../components/inputs/combobox"
+import { CampaignBudgetLimitInput } from "../campaign-budget-limit-input"
 
 export const CreateCampaignFormFields = ({
   form,
@@ -29,7 +25,7 @@ export const CreateCampaignFormFields = ({
   form: any
   fieldScope?: string
 }) => {
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const { store } = useStore()
   const direction = useDocumentDirection()
   const watchValueType = useWatch({
@@ -317,20 +313,11 @@ export const CreateCampaignFormFields = ({
 
                 <Form.Control>
                   {isTypeSpend ? (
-                    <CurrencyInput
-                      intlConfig={{
-                        locale: getCurrencyInputLocale(i18n.language),
-                      }}
-                      min={0}
-                      onValueChange={(value) =>
-                        onChange(value ? parseInt(value) : "")
-                      }
-                      code={currencyValue}
-                      symbol={
-                        currencyValue ? getCurrencySymbol(currencyValue) : ""
-                      }
+                    <CampaignBudgetLimitInput
                       {...field}
                       value={value}
+                      onChange={onChange}
+                      currencyCode={currencyValue}
                       disabled={!currency && isTypeSpend}
                     />
                   ) : (
