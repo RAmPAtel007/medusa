@@ -947,7 +947,7 @@ const ReturnBody = ({
             variant="transparent"
             size="small"
           >
-            {t("actions.cancel")}
+            {t("orders.actions.cancel")}
           </Button>
         </>
       )}
@@ -1024,7 +1024,7 @@ const ClaimBody = ({
           variant="transparent"
           size="small"
         >
-          {t("actions.cancel")}
+          {t("orders.actions.cancel")}
         </Button>
       )}
     </div>
@@ -1103,7 +1103,7 @@ const ExchangeBody = ({
           variant="transparent"
           size="small"
         >
-          {t("actions.cancel")}
+          {t("orders.actions.cancel")}
         </Button>
       )}
     </div>
@@ -1323,7 +1323,7 @@ const TransferOrderRequestBody = ({
           variant="transparent"
           size="small"
         >
-          {t("actions.cancel")}
+          {t("orders.actions.cancel")}
         </Button>
       )}
     </div>

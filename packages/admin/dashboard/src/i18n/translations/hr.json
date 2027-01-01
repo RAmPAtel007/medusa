@@ -130,7 +130,7 @@
     "delete": "Izbriši",
     "remove": "Ukloni",
     "revoke": "Poništi",
-    "cancel": "Otkaži",
+    "cancel": "Odustani",
     "forceConfirm": "Prisilna potvrda",
     "continueEdit": "Nastavi uređivanje",
     "enable": "Omogući",
@@ -319,7 +319,7 @@
         "selectColumnDown": "Odaberi stupac prema dolje",
         "selectColumnUp": "Odaberi stupac prema gore",
         "focusToolbar": "Fokusiraj alatnu traku",
-        "focusCancel": "Fokus otkaži"
+        "focusCancel": "Fokus odustani"
       }
     },
     "errors": {
@@ -1152,6 +1152,9 @@
     }
   },
   "orders": {
+    "actions": {
+      "cancel": "Otkaži"
+    },
     "giftCardsStoreCreditLines": "Poklon bonovi i stavke kredita",
     "creditLines": {
       "title": "Stavke kredita",

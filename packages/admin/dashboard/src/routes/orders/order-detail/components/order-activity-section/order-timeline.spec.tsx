@@ -10,6 +10,8 @@ const mocks = vi.hoisted(() => ({
   returns: [] as unknown[],
   claims: [] as unknown[],
   exchanges: [] as unknown[],
+  orderChanges: [] as unknown[],
+  canUpdate: false,
 }))
 
 vi.mock("react-i18next", () => ({
@@ -38,7 +40,7 @@ vi.mock("../../../../../hooks/api", () => ({
   useCancelOrderTransfer: () => ({ mutateAsync: vi.fn() }),
   useCustomer: () => ({}),
   useOrder: () => ({}),
-  useOrderChanges: () => ({ order_changes: [] }),
+  useOrderChanges: () => ({ order_changes: mocks.orderChanges }),
   useOrderLineItems: () => ({ order_items: [] }),
 }))
 
@@ -58,7 +60,7 @@ vi.mock("../../../../../hooks/api/exchanges", () => ({
 }))
 
 vi.mock("../../../../../hooks/use-resource-permissions", () => {
-  const permissions = () => ({ canRead: true, canUpdate: false })
+  const permissions = () => ({ canRead: true, canUpdate: mocks.canUpdate })
   return {
     useFulfillmentPermissions: permissions,
     useOrderChangePermissions: permissions,
@@ -91,6 +93,8 @@ describe("OrderTimeline", () => {
     mocks.returns = []
     mocks.claims = []
     mocks.exchanges = []
+    mocks.orderChanges = []
+    mocks.canUpdate = false
     cleanup()
   })
 
@@ -150,5 +154,57 @@ describe("OrderTimeline", () => {
     expect(
       screen.getByText("orders.activity.events.exchange.itemsOutbound:1")
     ).toBeTruthy()
+  })
+
+  it.each([
+    [
+      "return",
+      () => {
+        mocks.returns = [
+          {
+            id: "return_1",
+            status: "requested",
+            created_at: "2024-01-01T00:00:00.000Z",
+            items: [{ id: "ri_1", item_id: "item_1", quantity: 1 }],
+          },
+        ]
+      },
+    ],
+    [
+      "exchange",
+      () => {
+        mocks.exchanges = [
+          {
+            id: "exchange_1",
+            order_id: "order_1",
+            created_at: "2024-01-01T00:00:00.000Z",
+            additional_items: [],
+          },
+        ]
+      },
+    ],
+    [
+      "transfer request",
+      () => {
+        mocks.orderChanges = [
+          {
+            id: "ordch_1",
+            change_type: "transfer",
+            status: "requested",
+            requested_at: "2024-01-01T00:00:00.000Z",
+            created_at: "2024-01-01T00:00:00.000Z",
+            actions: [{ reference_id: "cus_1", details: {} }],
+          },
+        ]
+      },
+    ],
+  ])("uses the order cancel label on the %s", (_, setup) => {
+    mocks.canUpdate = true
+    setup()
+
+    renderTimeline()
+
+    expect(screen.getByText("orders.actions.cancel")).toBeTruthy()
+    expect(screen.queryByText("actions.cancel")).toBeNull()
   })
 })

@@ -4744,6 +4744,16 @@
     "orders": {
       "type": "object",
       "properties": {
+        "actions": {
+          "type": "object",
+          "properties": {
+            "cancel": {
+              "type": "string"
+            }
+          },
+          "required": ["cancel"],
+          "additionalProperties": false
+        },
         "giftCardsStoreCreditLines": {
           "type": "string"
         },
@@ -6727,6 +6737,7 @@
         }
       },
       "required": [
+        "actions",
         "giftCardsStoreCreditLines",
         "creditLines",
         "balanceSettlement",

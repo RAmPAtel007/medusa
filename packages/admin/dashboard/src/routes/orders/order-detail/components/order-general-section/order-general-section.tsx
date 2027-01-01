@@ -83,7 +83,7 @@ export const OrderGeneralSection = ({ order }: OrderGeneralSectionProps) => {
               {
                 actions: [
                   {
-                    label: t("actions.cancel"),
+                    label: t("orders.actions.cancel"),
                     onClick: handleCancel,
                     disabled: !!order.canceled_at,
                     icon: <XCircle />,

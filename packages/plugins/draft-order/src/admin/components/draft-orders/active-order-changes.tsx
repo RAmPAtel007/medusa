@@ -83,7 +83,7 @@ export const ActiveOrderChange = ({ orderId }: ActiveOrderChangeProps) => {
                 isLoading={isMutating}
                 onClick={onCancel}
               >
-                {t("actions.cancel")}
+                {t("orders.actions.cancel")}
               </Button>
             </div>
           </>

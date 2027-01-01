@@ -382,7 +382,7 @@ const Fulfillment = ({
                 {
                   actions: [
                     {
-                      label: t("actions.cancel"),
+                      label: t("orders.actions.cancel"),
                       icon: <XCircle />,
                       onClick: handleCancel,
                       disabled:

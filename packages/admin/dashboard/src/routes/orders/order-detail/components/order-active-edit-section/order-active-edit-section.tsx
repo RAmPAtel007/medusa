@@ -209,7 +209,7 @@ export const OrderActiveEditSection = ({
                   variant="secondary"
                   onClick={onCancelOrderEdit}
                 >
-                  {t("actions.cancel")}
+                  {t("orders.actions.cancel")}
                 </Button>
               )}
             </div>
